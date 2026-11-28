@@ -1,0 +1,6 @@
+# Floor plans and logos only: never run scripts from this folder.
+<FilesMatch "\.(php|phtml|phar|pl|py|cgi|sh|shtml|html?|svg)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>

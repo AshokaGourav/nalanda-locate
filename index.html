@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Locator</title>
+  <meta name="description" content="Find where a book is shelved: enter a call number and see the floor, rack and shelf range on the library map.">
+  <meta name="theme-color" content="#0E4D64">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 22s-8-7-8-12a8 8 0 0 1 16 0c0 5-8 12-8 12z' fill='%23F25C05'/%3E%3Ccircle cx='12' cy='10' r='3' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/common.css">
+  <link rel="stylesheet" href="assets/css/locate.css">
+</head>
+<body class="loc">
+  <a class="skip" href="#q">Skip to search</a>
+  <div class="banner" id="draftBanner" hidden>Preview: showing changes saved in this browser that are not published yet.</div>
+
+  <header class="loc-head" id="head">
+    <a class="brand" id="brand" href="./">
+      <span class="brand-mark" id="brandMark" aria-hidden="true"></span>
+      <span class="brand-text">
+        <strong id="libName">Library</strong>
+        <span id="appTitle">Book Locator</span>
+      </span>
+    </a>
+    <nav class="head-nav" aria-label="Locator">
+      <button class="btn btn--ghost head-btn" id="btnBrowse" type="button"></button>
+      <a class="btn btn--ghost head-btn" id="lnkOpac" href="#" target="_blank" rel="noopener" hidden></a>
+    </nav>
+  </header>
+
+  <form class="searchbar" id="searchForm" role="search" autocomplete="off">
+    <div class="search-box">
+      <label class="sr-only" for="q">Call number or subject</label>
+      <span class="search-ico" id="searchIco" aria-hidden="true"></span>
+      <input id="q" name="q" type="search" class="search-input" placeholder="Call number, e.g. 330.2 S224, or a subject" spellcheck="false" enterkeyhint="search" autocapitalize="characters">
+    </div>
+    <label class="sr-only" for="qColl">Collection</label>
+    <select id="qColl" class="input search-coll">
+      <option value="">All collections</option>
+    </select>
+    <button class="btn btn--primary search-go" type="submit">Locate</button>
+  </form>
+
+  <main class="loc-main" id="main">
+    <section class="panel" id="panel" aria-live="polite" aria-label="Where to find it">
+      <p class="muted">Loading the library map…</p>
+    </section>
+    <section class="mapcard" id="mapcard" aria-label="Floor map">
+      <p class="where" id="where" hidden></p>
+      <div class="mapcard-head">
+        <div class="floor-tabs" id="floorTabs" role="tablist" aria-label="Floors"></div>
+        <div class="legend" id="legend" aria-label="Map key"></div>
+      </div>
+      <div class="map" id="map" role="tabpanel" aria-label="Floor map"></div>
+    </section>
+  </main>
+
+  <footer class="loc-foot" id="foot">
+    <p id="helpText"></p>
+    <p class="foot-meta"><span id="footNote"></span> <a id="staffLink" href="admin.html">Staff login</a></p>
+  </footer>
+
+  <dialog class="dlg" id="qrDlg" aria-labelledby="qrTitle" closedby="any">
+    <div class="dlg-head">
+      <h2 id="qrTitle">Take this map with you</h2>
+      <form method="dialog"><button class="btn btn--ghost btn--icon" value="close" aria-label="Close" id="qrClose"></button></form>
+    </div>
+    <div class="dlg-body qr-body">
+      <div class="qr-code" id="qrCode"></div>
+      <p>Point your phone camera at the code to open this map, then walk to the shelf.</p>
+      <p class="qr-url mono" id="qrUrl"></p>
+    </div>
+  </dialog>
+
+  <dialog class="dlg dlg--wide" id="browseDlg" aria-labelledby="browseTitle" closedby="any">
+    <div class="dlg-head">
+      <h2 id="browseTitle">Browse by subject</h2>
+      <form method="dialog"><button class="btn btn--ghost btn--icon" value="close" aria-label="Close" id="browseClose"></button></form>
+    </div>
+    <div class="dlg-body">
+      <div class="field">
+        <label for="browseFilter">Filter racks</label>
+        <input id="browseFilter" class="input" type="search" placeholder="Type a subject, rack or call number" autocomplete="off">
+      </div>
+      <div id="browseList" class="browse-list"></div>
+    </div>
+  </dialog>
+
+  <noscript><p class="noscript">This page needs JavaScript to show the library map.</p></noscript>
+  <script src="assets/js/callnumber.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/mapview.js"></script>
+  <script src="assets/vendor/qrcode.js"></script>
+  <script src="assets/js/locate.js"></script>
+</body>
+</html>

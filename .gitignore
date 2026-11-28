@@ -1,0 +1,9 @@
+# Written by api.php when the locator runs on a PHP server. Never commit these:
+# they hold the admin password hash, sign-in sessions, backups and the usage log.
+/private/*
+!/private/.htaccess
+
+# Editor and system clutter
+.DS_Store
+Thumbs.db
+*.swp

@@ -1,0 +1,6 @@
+id,floor,collection,label,side,section,levels,start,end,subject,note,x,y,w,h
+,Ground Floor,General Stacks,Rack 1A,,1,6,000,019.99,Computer science & general works,,,,,
+,Ground Floor,General Stacks,Rack 1A,,2,6,020,069.99,Library science & encyclopaedias,,,,,
+,Ground Floor,Reference,Reference Section,,,,,,Dictionaries & handbooks,For use inside the library,,,,
+,First Floor,General Stacks,Rack 3A,,1,6,600,619.99,Technology,,,,,
+,First Floor,Theses & Project Reports,TH 1,A,,,PR-2010,PR-2019,Project reports 2010-2019,,,,,
